@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import kitchenBefore from '@assets/generated_images/Kitchen_before_renovation_597fd93b.png';
 import kitchenAfter from '@assets/generated_images/Kitchen_after_renovation_52a61e2a.png';
 import bathroomBefore from '@assets/generated_images/Bathroom_before_renovation_bd85be7a.png';
@@ -76,10 +77,17 @@ function BeforeAfterSlider({ before, after, title }: { before: string; after: st
 }
 
 export default function Portfolio() {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+
   return (
     <section id="portfolio" className="py-24 md:py-32 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="text-center mb-16">
+        <div
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <h2 className="font-heading font-bold text-4xl md:text-5xl mb-4">
             Our Portfolio
           </h2>
@@ -90,7 +98,34 @@ export default function Portfolio() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <Card key={index} className="overflow-hidden" data-testid={`card-project-${index}`}>
+            <ProjectCard key={index} project={project} index={index} />
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Button size="lg" variant="outline" data-testid="button-view-all-projects">
+            View All Projects
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+  const { ref, isVisible } = useScrollAnimation();
+  
+  return (
+    <div
+      ref={ref}
+      className={`transition-all duration-700`}
+      style={{
+        transitionDelay: `${index * 100}ms`,
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+      }}
+    >
+      <Card className="overflow-hidden" data-testid={`card-project-${index}`}>
               <BeforeAfterSlider before={project.before} after={project.after} title={project.title} />
               <div className="p-6">
                 <h3 className="font-heading font-semibold text-xl mb-2">
@@ -103,15 +138,6 @@ export default function Portfolio() {
                 </div>
               </div>
             </Card>
-          ))}
-        </div>
-
-        <div className="text-center mt-12">
-          <Button size="lg" variant="outline" data-testid="button-view-all-projects">
-            View All Projects
-          </Button>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
-import logoImg from '@assets/image_1761100654785.png';
+import logoImg from '@assets/image-removebg-preview (2)_1761101351108.png';
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {

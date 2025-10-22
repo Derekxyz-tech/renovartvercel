@@ -5,9 +5,13 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export default function Contact() {
   const { toast } = useToast();
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: formRef, isVisible: formVisible } = useScrollAnimation();
+  const { ref: infoRef, isVisible: infoVisible } = useScrollAnimation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -39,7 +43,12 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 md:py-32 bg-background">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="text-center mb-16">
+        <div
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <h2 className="font-heading font-bold text-4xl md:text-5xl mb-4">
             Get In Touch
           </h2>
@@ -49,7 +58,12 @@ export default function Contact() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          <div>
+          <div
+            ref={formRef}
+            className={`transition-all duration-700 ${
+              formVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+            }`}
+          >
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <Input
@@ -107,7 +121,12 @@ export default function Contact() {
             </form>
           </div>
 
-          <div className="space-y-6">
+          <div
+            ref={infoRef}
+            className={`space-y-6 transition-all duration-700 ${
+              infoVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+            }`}
+          >
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">

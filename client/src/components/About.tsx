@@ -1,5 +1,6 @@
 import { CheckCircle } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import teamImg from '@assets/generated_images/Renovation_team_at_work_d92e6fd6.png';
 
 const values = [
@@ -12,11 +13,19 @@ const values = [
 ];
 
 export default function About() {
+  const { ref: leftRef, isVisible: leftVisible } = useScrollAnimation();
+  const { ref: rightRef, isVisible: rightVisible } = useScrollAnimation();
+
   return (
     <section id="about" className="py-24 md:py-32 bg-background">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
+          <div
+            ref={leftRef}
+            className={`transition-all duration-700 ${
+              leftVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+            }`}
+          >
             <h2 className="font-heading font-bold text-4xl md:text-5xl mb-6">
               About RenovArt
             </h2>
@@ -37,14 +46,21 @@ export default function About() {
             </div>
           </div>
 
-          <Card className="overflow-hidden">
-            <img
-              src={teamImg}
-              alt="RenovArt Team at Work"
-              className="w-full h-full object-cover"
-              data-testid="img-team"
-            />
-          </Card>
+          <div
+            ref={rightRef}
+            className={`transition-all duration-700 ${
+              rightVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+            }`}
+          >
+            <Card className="overflow-hidden">
+              <img
+                src={teamImg}
+                alt="RenovArt Team at Work"
+                className="w-full h-full object-cover"
+                data-testid="img-team"
+              />
+            </Card>
+          </div>
         </div>
       </div>
     </section>

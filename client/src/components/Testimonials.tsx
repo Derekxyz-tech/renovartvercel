@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const testimonials = [
   {
@@ -30,6 +31,7 @@ const testimonials = [
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { ref, isVisible } = useScrollAnimation();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -59,7 +61,12 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="relative">
+        <div
+          ref={ref}
+          className={`relative transition-all duration-700 ${
+            isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+          }`}
+        >
           <Card className="overflow-visible" data-testid={`card-testimonial-${currentIndex}`}>
             <CardContent className="p-8 md:p-12">
               <Quote className="w-12 h-12 text-primary/20 mb-6" />

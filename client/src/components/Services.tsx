@@ -1,5 +1,6 @@
 import { Home, Building2, Paintbrush, Hammer, Wrench, Lightbulb } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const services = [
   {
@@ -34,11 +35,48 @@ const services = [
   },
 ];
 
+function ServiceCard({ service, icon: Icon, index }: { service: typeof services[0]; icon: any; index: number }) {
+  const { ref, isVisible } = useScrollAnimation();
+  
+  return (
+    <div
+      ref={ref}
+      className="transition-all duration-700"
+      style={{
+        transitionDelay: `${index * 100}ms`,
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+      }}
+    >
+      <Card className="hover-elevate active-elevate-2 transition-all duration-300 cursor-pointer group overflow-visible h-full" data-testid={`card-service-${index}`}>
+        <CardContent className="p-8">
+          <div className="w-16 h-16 rounded-md bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+            <Icon className="w-8 h-8 text-primary" />
+          </div>
+          <h3 className="font-heading font-semibold text-2xl mb-3">
+            {service.title}
+          </h3>
+          <p className="text-muted-foreground leading-relaxed">
+            {service.description}
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 export default function Services() {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+
   return (
     <section id="services" className="py-24 md:py-32 bg-background">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="text-center mb-16">
+        <div
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <h2 className="font-heading font-bold text-4xl md:text-5xl mb-4">
             Our Services
           </h2>
@@ -51,23 +89,12 @@ export default function Services() {
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <Card
+              <ServiceCard
                 key={index}
-                className="hover-elevate active-elevate-2 transition-all duration-300 cursor-pointer group overflow-visible"
-                data-testid={`card-service-${index}`}
-              >
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 rounded-md bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                    <Icon className="w-8 h-8 text-primary" />
-                  </div>
-                  <h3 className="font-heading font-semibold text-2xl mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {service.description}
-                  </p>
-                </CardContent>
-              </Card>
+                service={service}
+                icon={Icon}
+                index={index}
+              />
             );
           })}
         </div>
